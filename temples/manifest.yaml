@@ -5,8 +5,8 @@ metadata:
   namespace: roboshop
 data:
   MONGO: "true"
-  REDIS_URL: "{{ .Values.configMap.REDIS_URL }}"
-  MONGO_URL: "{{ .Values.configMap.MONGO_URL }}"
+  REDIS_URL: "redis://redis:6379"
+  MONGO_URL: "mongodb://mongodb:27017/users"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -36,7 +36,7 @@ spec:
     spec:
       containers:
       - name: user
-        image: "{{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion}}"
+        image: somayya98/user:v1
         imagePullPolicy: Always
         envFrom:
         - configMapRef:
@@ -69,5 +69,5 @@ spec:
     tier: backend
   ports:
     - protocol: TCP
-      port: {{ .Values.service.servicePort }} # service port
+      port: 8080 # service port
       targetPort: 8080 # container port
